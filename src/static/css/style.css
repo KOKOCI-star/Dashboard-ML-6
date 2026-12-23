@@ -1,0 +1,149 @@
+:root {
+  --paper: #f4f1ea;
+  --surface: #ffffff;
+  --ink: #111111;
+  --shadow: #111111;
+  --muted: #525252;
+  --red: #d9381e;
+  --blue: #1b499b;
+  --yellow: #f2b705;
+  --track: #e5e0d5;
+  --row-alt: #faf8f4;
+}
+
+[data-theme="dark"] {
+  --paper: #121212;
+  --surface: #1c1c1c;
+  --ink: #f4f1ea;
+  --shadow: #f2b705;
+  --muted: #a3a3a3;
+  --track: #2e2e2e;
+  --row-alt: #242424;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 128, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.font-mono-bauhaus { font-family: "JetBrains Mono", monospace; }
+.bauhaus-header { background-color: var(--paper); border-bottom: 3px solid var(--ink); }
+.bauhaus-border { border-color: var(--ink) !important; }
+.bauhaus-muted { color: var(--muted); }
+
+.bauhaus-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bauhaus-btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--red);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.bauhaus-btn-secondary {
+  background: var(--yellow);
+  color: #111111;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.bauhaus-input {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  outline: none;
+}
+
+.bauhaus-input:focus { box-shadow: 4px 4px 0 var(--blue); }
+
+.attr-chip {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--ink);
+  background: var(--row-alt);
+  display: inline-block;
+}
+
+.prob-track {
+  background: var(--track);
+  border: 2px solid var(--ink);
+  height: 16px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.prob-fill { height: 100%; width: 0%; }
+
+.bauhaus-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.bauhaus-table th, .bauhaus-table td { border: 1.5px solid var(--ink); padding: 0.55rem 0.7rem; text-align: left; }
+.bauhaus-table th {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+.bauhaus-table tbody tr:nth-child(even) { background: var(--row-alt); }
+
+.subtab-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; border-bottom: 3px solid var(--ink); padding-bottom: 1rem; }
+.subtab-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.subtab-btn.is-active { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--red); }
+.subtab-panel { display: none; }
+.subtab-panel.is-active { display: block; }
+
+.word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; margin-right: 0.24em; }
+.word-inner { display: inline-block; will-change: transform, opacity; }
+#themeToggle {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#themeToggle:hover {
+  background-color: #121212;
+  color: #f4f1ea;
+  border-color: #121212;
+  box-shadow: 3px 3px 0 #f2b705;
+}
+
+[data-theme="dark"] #themeToggle:hover {
+  background-color: #f4f1ea;
+  color: #111111;
+  border-color: #f4f1ea;
+  box-shadow: 3px 3px 0 #f2b705;
+}

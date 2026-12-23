@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div>
+    <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#F2B705] font-bold mb-1">03 // TEXT CLASSIFICATION</p>
+    <h2 data-split-words="hero" class="text-3xl md:text-5xl font-bold uppercase tracking-tight">BERT Sequence Model</h2>
+  </div>
+
+  <div class="subtab-bar" data-tab-group="text">
+  <button type="button" class="subtab-btn {{ 'is-active' if active_tab == 'desc' else '' }}" data-subtab="text-desc">01. Deskripsi Model</button>
+  <button type="button" class="subtab-btn {{ 'is-active' if active_tab == 'test' else '' }}" data-subtab="text-test">02. Uji Coba</button>
+  <button type="button" class="subtab-btn" data-subtab="text-train">03. Performa & Hasil Latih</button>
+  <button type="button" class="subtab-btn" data-subtab="text-data">04. Dataset & Atribut</button>
+</div>
+
+  <div id="text-test" class="subtab-panel {{ 'is-active' if active_tab == 'test' else '' }}">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <form method="POST" class="lg:col-span-7 bauhaus-card p-6 space-y-4">
+        <label class="block font-mono-bauhaus text-xs font-bold uppercase">Input Tweet / Kalimat</label>
+        <textarea name="input_text" rows="4" placeholder="Ketik tweet di sini..." class="bauhaus-input w-full p-3 text-sm">{{ user_text }}</textarea>
+        <button type="submit" class="bauhaus-btn px-5 py-2.5 text-xs">Prediksi Teks</button>
+      </form>
+
+      <div {% if result %}data-result-panel{% endif %} class="lg:col-span-5 bauhaus-card p-6 flex flex-col justify-center">
+        {% if result %}
+          {% if result.error %}
+            <p class="font-mono-bauhaus text-sm text-[#D9381E] font-bold">{{ result.error }}</p>
+          {% else %}
+            <p class="font-mono-bauhaus text-xs uppercase bauhaus-muted">Prediksi BERT</p>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span class="text-3xl font-bold uppercase">{{ result.label }}</span>
+              <span class="font-mono-bauhaus text-xs px-2 py-0.5 border-2 bauhaus-border bg-[#F2B705] text-[#111111]">{{ result.confidence }}%</span>
+            </div>
+            <p class="font-mono-bauhaus text-xs bauhaus-muted mt-3">Cleaned: <span class="underline">{{ result.cleaned_text }}</span></p>
+            <div class="mt-5 space-y-3">
+              {% for lbl, prob in result.probabilities.items() %}
+                <div>
+                  <div class="flex justify-between font-mono-bauhaus text-xs font-bold mb-1"><span>{{ lbl }}</span><span>{{ prob }}%</span></div>
+                  <div class="prob-track"><div class="prob-fill" data-prob-bar="{{ prob }}%" style="background:#F2B705"></div></div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% else %}
+          <p class="font-mono-bauhaus text-xs uppercase bauhaus-muted">Status Output</p>
+          <p class="text-lg font-bold mt-2">Menunggu input teks.</p>
+          <p class="text-sm bauhaus-muted mt-1">Ketik teks atau pilih sampel dari tab Dataset & Atribut.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div id="text-desc" class="subtab-panel">
+    <div class="bauhaus-card p-6 space-y-4">
+      <h3 class="text-xl font-bold uppercase border-b-2 bauhaus-border pb-3">Arsitektur BERT (bert-base-uncased)</h3>
+      <p class="text-sm leading-relaxed">Fine-tuning <code>bert-base-uncased</code> (109,48 juta parameter) via <code>TFAutoModelForSequenceClassification</code> dan <code>BertTokenizerFast</code> (<code>max_length=50</code>). Teks dibersihkan lewat regex <code>bersihkan_tweet</code>, lalu dilatih 3 epoch (<code>Adam lr=2e-5</code>) memakai <em>balanced class weights</em> (<code>0.54 / 7.12</code>).</p>
+    </div>
+  </div>
+
+  <div id="text-desc" class="subtab-panel {{ 'is-active' if active_tab == 'desc' else '' }}">
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-3 font-mono-bauhaus">
+      <div class="bauhaus-card p-3.5"><p class="text-[11px] bauhaus-muted">TEST ACC</p><p class="text-xl font-bold mt-1">96.28%</p></div>
+      <div class="bauhaus-card p-3.5"><p class="text-[11px] bauhaus-muted">TEST LOSS</p><p class="text-xl font-bold mt-1">0.1329</p></div>
+      <div class="bauhaus-card p-3.5"><p class="text-[11px] bauhaus-muted">MACRO F1</p><p class="text-xl font-bold mt-1">0.87</p></div>
+      <div class="bauhaus-card p-3.5"><p class="text-[11px] bauhaus-muted">WEIGHTED F1</p><p class="text-xl font-bold mt-1">0.96</p></div>
+      <div class="bauhaus-card p-3.5"><p class="text-[11px] bauhaus-muted">MACRO RECALL</p><p class="text-xl font-bold mt-1">0.89</p></div>
+      <div class="bauhaus-card p-3.5"><p class="text-[11px] bauhaus-muted">CLASS WEIGHT</p><p class="text-sm font-bold mt-1">0.54 / 7.12</p></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bauhaus-card p-5"><p class="font-mono-bauhaus text-xs font-bold uppercase mb-3">Kurva Accuracy (E1–E3)</p><div class="relative h-64"><canvas id="chartTextAcc"></canvas></div></div>
+      <div class="bauhaus-card p-5"><p class="font-mono-bauhaus text-xs font-bold uppercase mb-3">Kurva Loss (E1–E3)</p><div class="relative h-64"><canvas id="chartTextLoss"></canvas></div></div>
+    </div>
+  </div>
+
+  <div id="text-data" class="subtab-panel">
+    <div class="bauhaus-card p-6 overflow-x-auto space-y-4">
+      <h3 class="text-xl font-bold uppercase border-b-2 bauhaus-border pb-3">Atribut & Contoh Tweet: train.csv (31.962 Baris)</h3>
+      <p class="font-mono-bauhaus text-xs bauhaus-muted">Atribut: tweet → clean_teks → input_ids[50] & attention_mask[50] | Target: label (0 / 1)</p>
+      <table class="bauhaus-table">
+        <thead><tr><th>#</th><th>Cuplikan Clean Tweet</th><th>Label</th><th>Aksi</th></tr></thead>
+        <tbody>
+          <tr><td class="font-mono-bauhaus">1</td><td>thanks for lyft credit i can t use cause they don t offer wheelchair vans</td><td class="font-mono-bauhaus font-bold">Label 0</td><td><button type="button" data-quick-text="thanks for lyft credit i can t use cause they don t offer wheelchair vans" class="px-2 py-1 bg-[#F2B705] text-[#111111] border border-[#111111] font-mono-bauhaus font-bold text-xs cursor-pointer">Isi Form</button></td></tr>
+          <tr><td class="font-mono-bauhaus">2</td><td>because i am happy happiness minions</td><td class="font-mono-bauhaus font-bold">Label 0</td><td><button type="button" data-quick-text="because i am happy happiness minions" class="px-2 py-1 bg-[#F2B705] text-[#111111] border border-[#111111] font-mono-bauhaus font-bold text-xs cursor-pointer">Isi Form</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
