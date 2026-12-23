@@ -1,0 +1,11 @@
+{
+  "model_name": "bert-base-uncased",
+  "max_length": 50,
+  "num_classes": 2,
+  "labels": [
+    "Label 0",
+    "Label 1"
+  ],
+  "text_column": "tweet",
+  "cleaning": "lowercase; remove URLs; remove @mentions and #; keep alphanumeric; collapse whitespace"
+}

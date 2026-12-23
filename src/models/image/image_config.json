@@ -1,0 +1,11 @@
+{
+  "image_size": [
+    224,
+    224
+  ],
+  "class_indices": {
+    "deer": 0,
+    "horse": 1
+  },
+  "threshold": 0.5
+}

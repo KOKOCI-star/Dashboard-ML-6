@@ -1,0 +1,21 @@
+{
+  "feature_names": [
+    "Id",
+    "SepalLengthCm",
+    "SepalWidthCm",
+    "PetalLengthCm",
+    "PetalWidthCm"
+  ],
+  "class_names": [
+    "Iris-setosa",
+    "Iris-versicolor",
+    "Iris-virginica"
+  ],
+  "imputation_medians": {
+    "Id": 75.5,
+    "SepalLengthCm": 5.8,
+    "SepalWidthCm": 3.0,
+    "PetalLengthCm": 4.35,
+    "PetalWidthCm": 1.3
+  }
+}
