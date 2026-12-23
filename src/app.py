@@ -6,7 +6,6 @@ from utils.predictor import predict_image, predict_tabular, predict_text
 
 app = Flask(__name__)
 
-# Load semua model sekali saat startup
 registry.load_all()
 
 
