@@ -77,3 +77,32 @@ def predict_text(raw_text: str):
             lbl: round(float(p) * 100, 2) for lbl, p in zip(labels, probs)
         },
     }
+def predict_extra(bundle, form_data):
+    if bundle is None:
+        raise RuntimeError("Extra model belum tersedia. Jalankan train_extra.py dulu.")
+
+    model = bundle["model"]
+    meta = bundle["meta"]
+    feature_names = meta["feature_names"]
+    class_names = meta["class_names"]
+
+    values = []
+    for fname in feature_names:
+        raw_val = form_data.get(fname, "").strip()
+        if raw_val == "":
+            raise ValueError(f"Nilai fitur '{fname}' wajib diisi.")
+        values.append(float(raw_val))
+
+    arr = np.array([values], dtype=np.float64)
+    probs = model.predict_proba(arr)[0]
+    pred_idx = int(np.argmax(probs))
+
+    return {
+        "label": class_names[pred_idx],
+        "target": pred_idx,
+        "confidence": round(float(probs[pred_idx]) * 100, 2),
+        "probabilities": [
+            {"label": class_names[i], "prob": round(float(probs[i]) * 100, 2)}
+            for i in range(len(class_names))
+        ],
+    }

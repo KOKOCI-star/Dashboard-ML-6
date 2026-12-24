@@ -1,0 +1,176 @@
+{
+  "model_name": "Random Forest Classifier (Extra Model)",
+  "dataset_name": "Wisconsin Breast Cancer Diagnostic",
+  "total_rows": 569,
+  "train_rows": 455,
+  "test_rows": 114,
+  "feature_names": [
+    "mean radius",
+    "mean texture",
+    "mean perimeter",
+    "mean area",
+    "mean smoothness",
+    "mean compactness",
+    "mean concavity",
+    "mean concave points"
+  ],
+  "class_names": [
+    "Malignant (Ganas)",
+    "Benign (Jinak)"
+  ],
+  "class_counts": {
+    "Malignant (Ganas)": 212,
+    "Benign (Jinak)": 357
+  },
+  "metrics": {
+    "accuracy": 94.74,
+    "roc_auc": 0.9897,
+    "macro_precision": 0.9403,
+    "macro_recall": 0.9484,
+    "macro_f1": 0.944,
+    "per_class": {
+      "Malignant (Ganas)": {
+        "precision": 0.9091,
+        "recall": 0.9524,
+        "f1": 0.9302,
+        "support": 42
+      },
+      "Benign (Jinak)": {
+        "precision": 0.9714,
+        "recall": 0.9444,
+        "f1": 0.9577,
+        "support": 72
+      }
+    },
+    "confusion_matrix": [
+      [
+        40,
+        2
+      ],
+      [
+        4,
+        68
+      ]
+    ]
+  },
+  "feature_importances": [
+    {
+      "feature": "mean concave points",
+      "importance": 0.2544
+    },
+    {
+      "feature": "mean perimeter",
+      "importance": 0.1829
+    },
+    {
+      "feature": "mean concavity",
+      "importance": 0.1359
+    },
+    {
+      "feature": "mean radius",
+      "importance": 0.1289
+    },
+    {
+      "feature": "mean area",
+      "importance": 0.1198
+    },
+    {
+      "feature": "mean compactness",
+      "importance": 0.0832
+    },
+    {
+      "feature": "mean texture",
+      "importance": 0.0574
+    },
+    {
+      "feature": "mean smoothness",
+      "importance": 0.0375
+    }
+  ],
+  "samples": [
+    {
+      "label": "Malignant (Ganas)",
+      "target": 0,
+      "values": {
+        "mean radius": 19.55,
+        "mean texture": 28.77,
+        "mean perimeter": 133.6,
+        "mean area": 1207.0,
+        "mean smoothness": 0.0926,
+        "mean compactness": 0.2063,
+        "mean concavity": 0.1784,
+        "mean concave points": 0.1144
+      }
+    },
+    {
+      "label": "Malignant (Ganas)",
+      "target": 0,
+      "values": {
+        "mean radius": 13.82,
+        "mean texture": 24.49,
+        "mean perimeter": 92.33,
+        "mean area": 595.9,
+        "mean smoothness": 0.1162,
+        "mean compactness": 0.1681,
+        "mean concavity": 0.1357,
+        "mean concave points": 0.0676
+      }
+    },
+    {
+      "label": "Malignant (Ganas)",
+      "target": 0,
+      "values": {
+        "mean radius": 21.56,
+        "mean texture": 22.39,
+        "mean perimeter": 142.0,
+        "mean area": 1479.0,
+        "mean smoothness": 0.111,
+        "mean compactness": 0.1159,
+        "mean concavity": 0.2439,
+        "mean concave points": 0.1389
+      }
+    },
+    {
+      "label": "Benign (Jinak)",
+      "target": 1,
+      "values": {
+        "mean radius": 11.13,
+        "mean texture": 16.62,
+        "mean perimeter": 70.47,
+        "mean area": 381.1,
+        "mean smoothness": 0.0815,
+        "mean compactness": 0.0383,
+        "mean concavity": 0.0137,
+        "mean concave points": 0.0137
+      }
+    },
+    {
+      "label": "Benign (Jinak)",
+      "target": 1,
+      "values": {
+        "mean radius": 16.5,
+        "mean texture": 18.29,
+        "mean perimeter": 106.6,
+        "mean area": 838.1,
+        "mean smoothness": 0.0969,
+        "mean compactness": 0.0847,
+        "mean concavity": 0.0586,
+        "mean concave points": 0.0483
+      }
+    },
+    {
+      "label": "Benign (Jinak)",
+      "target": 1,
+      "values": {
+        "mean radius": 13.17,
+        "mean texture": 18.22,
+        "mean perimeter": 84.28,
+        "mean area": 537.3,
+        "mean smoothness": 0.0747,
+        "mean compactness": 0.0599,
+        "mean concavity": 0.0486,
+        "mean concave points": 0.0287
+      }
+    }
+  ]
+}

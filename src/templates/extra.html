@@ -1,9 +1,395 @@
 {% extends "base.html" %}
+{% block title %}Extra Model · Random Forest Breast Cancer{% endblock %}
+
 {% block content %}
-<p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#D9381E] font-bold mb-2">04 // BONUS RUBRIK 100%</p>
-<h2 data-split-words="hero" class="text-3xl md:text-5xl font-bold uppercase tracking-tight mb-6">Slot Extra Model</h2>
-<div class="bauhaus-card p-8 max-w-2xl">
-  <span class="font-mono-bauhaus text-xs uppercase px-2.5 py-1 border-2 bauhaus-border bg-[#F2B705] text-[#111111] inline-block mb-4">TARGET BOBOT EXTRA MODEL 15%</span>
-  <p class="text-base leading-relaxed">Halaman ini siap menampung model & dataset tambahan di luar Modul 5 untuk mengunci nilai 100%.</p>
+{% set active_tab = 'test' if (result or error) else 'desc' %}
+
+<div class="mb-8">
+  <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#D9381E] font-bold mb-2">
+    04 // EXTRA MODEL (BONUS RUBRIK 100%)
+  </p>
+  <h1 data-split-words="hero" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight">
+    Breast Cancer Diagnostic
+  </h1>
+  <p class="mt-3 text-sm md:text-base bauhaus-muted max-w-2xl">
+    Klasifikasi klinis tumor payudara (Malignant vs Benign) menggunakan Random Forest Ensemble dengan 8 fitur morfologi sel dari Wisconsin Breast Cancer Dataset.
+  </p>
 </div>
+
+{% if not meta %}
+<div class="bauhaus-card p-6 border-[#D9381E]">
+  <p class="font-mono-bauhaus text-sm font-bold text-[#D9381E]">
+    Extra model belum ditemukan. Jalankan <code>pdm run python train_extra.py</code> lalu restart Flask.
+  </p>
+</div>
+{% else %}
+
+<!-- SUB-TAB BAR (URUTAN: 01 DESKRIPSI -> 02 UJI COBA -> 03 PERFORMA -> 04 DATASET) -->
+<div class="subtab-bar mb-8" data-tab-group="extra">
+  <button type="button" class="subtab-btn {{ 'is-active' if active_tab == 'desc' else '' }}" data-subtab="extra-desc">
+    01. Deskripsi Model
+  </button>
+  <button type="button" class="subtab-btn {{ 'is-active' if active_tab == 'test' else '' }}" data-subtab="extra-test">
+    02. Uji Coba
+  </button>
+  <button type="button" class="subtab-btn" data-subtab="extra-train">
+    03. Performa & Hasil Latih
+  </button>
+  <button type="button" class="subtab-btn" data-subtab="extra-data">
+    04. Dataset & Atribut
+  </button>
+</div>
+
+<!-- ==================== TAB 01: DESKRIPSI MODEL ==================== -->
+<div id="extra-desc" class="subtab-panel {{ 'is-active' if active_tab == 'desc' else '' }}">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-7 bauhaus-card p-6 space-y-4">
+      <span class="font-mono-bauhaus text-xs uppercase px-2.5 py-1 border-2 bauhaus-border bg-[#F2B705] text-[#111111] inline-block">
+        ENSEMBLE TREE · SCIKIT-LEARN
+      </span>
+      <h2 class="text-2xl font-bold uppercase">Arsitektur Random Forest Classifier</h2>
+      <p class="text-sm leading-relaxed bauhaus-muted">
+        Model ini menggunakan <strong>Random Forest Classifier</strong> (200 Decision Trees, <code>max_depth=8</code>, <code>class_weight="balanced"</code>) untuk membedakan sel tumor <strong>Malignant (Ganas)</strong> dan <strong>Benign (Jinak)</strong> berdasarkan 8 pengukuran rata-rata morfologi inti sel hasil biopsi jarum halus (FNA).
+      </p>
+      <div class="grid grid-cols-2 gap-4 pt-2">
+        <div class="p-3 border-2 bauhaus-border">
+          <p class="font-mono-bauhaus text-[11px] uppercase bauhaus-muted">Jumlah Estimator</p>
+          <p class="text-xl font-bold mt-1">200 Trees</p>
+        </div>
+        <div class="p-3 border-2 bauhaus-border">
+          <p class="font-mono-bauhaus text-[11px] uppercase bauhaus-muted">Max Depth</p>
+          <p class="text-xl font-bold mt-1">8 Level</p>
+        </div>
+        <div class="p-3 border-2 bauhaus-border">
+          <p class="font-mono-bauhaus text-[11px] uppercase bauhaus-muted">Class Weight</p>
+          <p class="text-xl font-bold mt-1">Balanced</p>
+        </div>
+        <div class="p-3 border-2 bauhaus-border">
+          <p class="font-mono-bauhaus text-[11px] uppercase bauhaus-muted">Split Data</p>
+          <p class="text-xl font-bold mt-1">{{ meta.train_rows }} / {{ meta.test_rows }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 bauhaus-card p-6 space-y-4">
+      <h3 class="text-lg font-bold uppercase border-b-2 bauhaus-border pb-2">Alasan Pemilihan Model</h3>
+      <ul class="space-y-3 text-sm bauhaus-muted list-disc pl-5">
+        <li><strong>Bebas dari skala fitur:</strong> Berbeda dari Neural Network, Random Forest memecah fitur numerik dengan threshold pohon sehingga tahan terhadap perbedaan rentang nilai (misal <code>mean area</code> vs <code>mean smoothness</code>).</li>
+        <li><strong>Interpretabilitas tinggi:</strong> Menyediakan skor <em>Feature Importance</em> untuk menjelaskan fitur klinis paling berpengaruh saat tanya-jawab.</li>
+        <li><strong>Penanganan ketidakseimbangan:</strong> Opsi <code>class_weight="balanced"</code> menjaga Recall kelas Malignant tetap tinggi untuk menekan risiko <em>False Negative</em>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 02: UJI COBA (TERPISAH DARI PERFORMA) ==================== -->
+<div id="extra-test" class="subtab-panel {{ 'is-active' if active_tab == 'test' else '' }}">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-7 bauhaus-card p-6">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+        <h2 class="text-xl font-bold uppercase">Input 8 Fitur Morfologi Sel</h2>
+        <span class="font-mono-bauhaus text-xs bauhaus-muted">Atau klik "Isi Form" di Tab 04</span>
+      </div>
+
+      <form method="POST" action="{{ url_for('extra_page') }}" id="extraForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {% for fname in meta.feature_names %}
+          <div>
+            <label for="feat_{{ loop.index0 }}" class="block font-mono-bauhaus text-xs uppercase font-bold mb-1.5">
+              {{ fname }}
+            </label>
+            <input
+              type="number"
+              step="any"
+              required
+              id="feat_{{ loop.index0 }}"
+              name="{{ fname }}"
+              data-extra-field="{{ fname }}"
+              value="{{ form_values.get(fname, '') }}"
+              placeholder="Contoh: {{ meta.samples[0]['values'][fname] }}"
+              class="bauhaus-input w-full px-3 py-2 text-sm font-mono-bauhaus"
+            />
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="pt-2 flex items-center gap-3 flex-wrap">
+          <button type="submit" class="bauhaus-btn px-6 py-3 text-xs md:text-sm">
+            Jalankan Prediksi
+          </button>
+          <button type="reset" class="bauhaus-btn-secondary px-5 py-3 text-xs md:text-sm">
+            Reset Form
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="lg:col-span-5 bauhaus-card p-6 flex flex-col justify-between">
+      <div>
+        <h2 class="text-xl font-bold uppercase border-b-2 bauhaus-border pb-3 mb-4">Hasil Prediksi</h2>
+
+        {% if error %}
+        <div class="p-4 border-2 border-[#D9381E] bg-[#D9381E]/10 text-sm font-mono-bauhaus text-[#D9381E]">
+          Error: {{ error }}
+        </div>
+        {% elif result %}
+        <div class="space-y-5">
+          <div class="p-4 border-2 bauhaus-border {{ 'bg-[#D9381E] text-white' if result.target == 0 else 'bg-[#1B499B] text-white' }}">
+            <p class="font-mono-bauhaus text-xs uppercase opacity-90">Prediksi Kelas</p>
+            <p class="text-2xl font-bold uppercase mt-1">{{ result.label }}</p>
+            <p class="font-mono-bauhaus text-xs mt-2">Confidence: {{ result.confidence }}%</p>
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-mono-bauhaus text-xs uppercase font-bold">Distribusi Probabilitas</p>
+            {% for item in result.probabilities %}
+            <div>
+              <div class="flex justify-between text-xs font-mono-bauhaus mb-1">
+                <span>{{ item.label }}</span>
+                <span class="font-bold">{{ item.prob }}%</span>
+              </div>
+              <div class="prob-track">
+                <div class="prob-fill {{ 'bg-[#D9381E]' if loop.index0 == 0 else 'bg-[#1B499B]' }}"
+    data-width="{{ item.prob }}"></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% else %}
+        <div class="py-10 text-center bauhaus-muted text-sm font-mono-bauhaus">
+          Masukkan 8 nilai fitur di kiri atau pilih sampel asli di Tab 04, lalu klik <strong>Jalankan Prediksi</strong>.
+        </div>
+        {% endif %}
+      </div>
+
+      <p class="mt-6 pt-3 border-t-2 bauhaus-border font-mono-bauhaus text-[11px] bauhaus-muted">
+        Catatan: Hasil prediksi murni untuk keperluan edukasi & praktikum ML, bukan diagnosis medis.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 03: PERFORMA & HASIL LATIH ==================== -->
+<div id="extra-train" class="subtab-panel">
+  <!-- KPI UTAMA -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="bauhaus-card p-5">
+      <p class="font-mono-bauhaus text-xs uppercase bauhaus-muted">Test Accuracy</p>
+      <p class="text-3xl font-bold mt-2">{{ meta.metrics.accuracy }}%</p>
+    </div>
+    <div class="bauhaus-card p-5">
+      <p class="font-mono-bauhaus text-xs uppercase bauhaus-muted">ROC-AUC Score</p>
+      <p class="text-3xl font-bold mt-2">{{ meta.metrics.roc_auc }}</p>
+    </div>
+    <div class="bauhaus-card p-5">
+      <p class="font-mono-bauhaus text-xs uppercase bauhaus-muted">Macro F1-Score</p>
+      <p class="text-3xl font-bold mt-2">{{ meta.metrics.macro_f1 }}</p>
+    </div>
+    <div class="bauhaus-card p-5">
+      <p class="font-mono-bauhaus text-xs uppercase bauhaus-muted">Macro Recall</p>
+      <p class="text-3xl font-bold mt-2">{{ meta.metrics.macro_recall }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+    <!-- FEATURE IMPORTANCE CHART -->
+    <div class="lg:col-span-7 bauhaus-card p-6">
+      <h3 class="text-lg font-bold uppercase mb-1">Feature Importance (Random Forest)</h3>
+      <p class="font-mono-bauhaus text-xs bauhaus-muted mb-4">Kontribusi 8 fitur klinis terhadap keputusan klasifikasi</p>
+      <div class="h-64">
+        <canvas id="extraFeatureChart" data-importances='{{ meta.feature_importances | tojson }}'></canvas>
+      </div>
+    </div>
+
+    <!-- CONFUSION MATRIX -->
+    <div class="lg:col-span-5 bauhaus-card p-6">
+      <h3 class="text-lg font-bold uppercase mb-1">Confusion Matrix ({{ meta.test_rows }} Data Test)</h3>
+      <p class="font-mono-bauhaus text-xs bauhaus-muted mb-4">Baris = Label Asli, Kolom = Prediksi Model</p>
+      {% set cm = meta.metrics.confusion_matrix %}
+      <table class="bauhaus-table text-center font-mono-bauhaus text-xs">
+        <thead>
+          <tr>
+            <th>Aktual \ Pred</th>
+            <th>Malignant</th>
+            <th>Benign</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-bold text-left">Malignant</td>
+            <td class="font-bold bg-[#1B499B]/15">{{ cm[0][0] }} (TP)</td>
+            <td class="font-bold text-[#D9381E]">{{ cm[0][1] }} (FN)</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-left">Benign</td>
+            <td class="font-bold text-[#D9381E]">{{ cm[1][0] }} (FP)</td>
+            <td class="font-bold bg-[#1B499B]/15">{{ cm[1][1] }} (TN)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CLASSIFICATION REPORT PER KELAS -->
+  <div class="bauhaus-card p-6 overflow-x-auto">
+    <h3 class="text-lg font-bold uppercase mb-4">Classification Report per Kelas</h3>
+    <table class="bauhaus-table font-mono-bauhaus text-xs">
+      <thead>
+        <tr>
+          <th>Kelas</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>F1-Score</th>
+          <th>Support</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cls_name, vals in meta.metrics.per_class.items() %}
+        <tr>
+          <td class="font-bold">{{ cls_name }}</td>
+          <td>{{ vals.precision }}</td>
+          <td>{{ vals.recall }}</td>
+          <td class="font-bold">{{ vals.f1 }}</td>
+          <td>{{ vals.support }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== TAB 04: DATASET & ATRIBUT ==================== -->
+<div id="extra-data" class="subtab-panel">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+    <div class="lg:col-span-5 bauhaus-card p-6 space-y-3">
+      <h3 class="text-lg font-bold uppercase">Ringkasan Dataset</h3>
+      <p class="text-sm bauhaus-muted">
+        <strong>{{ meta.dataset_name }}</strong> terdiri dari <strong>{{ meta.total_rows }} sampel</strong> (0 missing value) yang dibagi secara stratified menjadi {{ meta.train_rows }} data latih (80%) dan {{ meta.test_rows }} data uji (20%).
+      </p>
+      <div class="grid grid-cols-2 gap-3 pt-2 font-mono-bauhaus text-xs">
+        <div class="p-3 border-2 bauhaus-border">
+          <p class="bauhaus-muted">Malignant (0)</p>
+          <p class="text-lg font-bold">{{ meta.class_counts['Malignant (Ganas)'] }}</p>
+        </div>
+        <div class="p-3 border-2 bauhaus-border">
+          <p class="bauhaus-muted">Benign (1)</p>
+          <p class="text-lg font-bold">{{ meta.class_counts['Benign (Jinak)'] }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 bauhaus-card p-6 overflow-x-auto">
+      <h3 class="text-lg font-bold uppercase mb-3">Atribut Fitur yang Digunakan (8 Fitur)</h3>
+      <table class="bauhaus-table text-xs font-mono-bauhaus">
+        <thead>
+          <tr>
+            <th>Atribut</th>
+            <th>Tipe</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="font-bold">mean radius</td><td>float64</td><td>Rata-rata jarak dari pusat ke tepi inti sel</td></tr>
+          <tr><td class="font-bold">mean texture</td><td>float64</td><td>Standar deviasi nilai grayscale citra sel</td></tr>
+          <tr><td class="font-bold">mean perimeter</td><td>float64</td><td>Keliling rata-rata inti sel tumor</td></tr>
+          <tr><td class="font-bold">mean area</td><td>float64</td><td>Luas rata-rata penampang inti sel</td></tr>
+          <tr><td class="font-bold">mean smoothness</td><td>float64</td><td>Variasi lokal panjang jari-jari sel</td></tr>
+          <tr><td class="font-bold">mean compactness</td><td>float64</td><td>Kerapatan bentuk inti sel (perimeter² / area - 1)</td></tr>
+          <tr><td class="font-bold">mean concavity</td><td>float64</td><td>Tingkat cekungan kontur inti sel</td></tr>
+          <tr><td class="font-bold">mean concave points</td><td>float64</td><td>Jumlah bagian cekung pada kontur sel</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SAMPEL DATASET ASLI + 1-CLICK ISI FORM -->
+  <div class="bauhaus-card p-6 overflow-x-auto">
+    <h3 class="text-lg font-bold uppercase mb-1">Contoh Baris Asli Dataset (Data Test)</h3>
+    <p class="font-mono-bauhaus text-xs bauhaus-muted mb-4">Klik <strong>Isi Form</strong> untuk langsung menguji baris ini di Tab 02 (Uji Coba).</p>
+    <table class="bauhaus-table text-xs font-mono-bauhaus">
+      <thead>
+        <tr>
+          <th>Label Asli</th>
+          <th>Radius</th>
+          <th>Texture</th>
+          <th>Area</th>
+          <th>Concave Pts</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sample in meta.samples %}
+        <tr>
+          <td class="font-bold {{ 'text-[#D9381E]' if sample.target == 0 else 'text-[#1B499B]' }}">{{ sample.label }}</td>
+          <td>{{ sample['values']['mean radius'] }}</td>
+          <td>{{ sample['values']['mean texture'] }}</td>
+          <td>{{ sample['values']['mean area'] }}</td>
+          <td>{{ sample['values']['mean concave points'] }}</td>
+          <td>
+            <button
+              type="button"
+              class="fill-extra-sample bauhaus-btn-secondary px-3 py-1 text-[11px]"
+              data-sample='{{ sample["values"] | tojson }}'
+            >
+              Isi Form
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+   
+    document.querySelectorAll(".prob-fill[data-width]").forEach((bar) => {
+      bar.style.width = `${bar.dataset.width}%`;
+    });
+
+    const canvas = document.getElementById("extraFeatureChart");
+    if (canvas && typeof Chart !== "undefined") {
+      const impData = JSON.parse(canvas.dataset.importances || "[]");
+      new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: impData.map((d) => d.feature),
+          datasets: [{
+            label: "Importance",
+            data: impData.map((d) => d.importance),
+            backgroundColor: ["#D9381E", "#1B499B", "#F2B705", "#111111", "#D9381E", "#1B499B", "#F2B705", "#555555"],
+            borderColor: "#111111",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, grid: { color: "rgba(128,128,128,0.2)" } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll(".fill-extra-sample").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const vals = JSON.parse(btn.dataset.sample || "{}");
+        Object.entries(vals).forEach(([key, val]) => {
+          const input = document.querySelector(`[data-extra-field="${key}"]`);
+          if (input) input.value = val;
+        });
+        const testTabBtn = document.querySelector('.subtab-btn[data-subtab="extra-test"]');
+        if (testTabBtn) testTabBtn.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  });
+</script>
+{% endif %}
 {% endblock %}

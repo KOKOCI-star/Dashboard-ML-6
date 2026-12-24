@@ -3,7 +3,7 @@
 <div class="space-y-6">
   <div>
     <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#D9381E] font-bold mb-1">01 // IMAGE CLASSIFICATION</p>
-    <h2 data-split-words="hero" class="text-3xl md:text-5xl font-bold uppercase tracking-tight">ResNet101 Classifier</h2>
+    <h2 data-split-words="hero" class="text-3xl md:text-5xl font-bold uppercase tracking-tight">HORSE vs DEER</h2>
   </div>
 
 <div class="subtab-bar" data-tab-group="image">
@@ -21,7 +21,7 @@
           <input type="file" name="image_file" id="imageInput" accept="image/*" required class="bauhaus-input w-full p-2.5 text-sm cursor-pointer" />
         </div>
         <div id="previewWrapper" class="{{ '' if image_b64 else 'hidden' }}">
-          <img id="imagePreview" src="{{ image_b64 or '' }}" class="max-h-56 border-2 bauhaus-border" alt="Preview" />
+          <img id="imagePreview" src="{{ image_b64 or '' }}" class="w-full h-80 md:h-96 object-contain bg-black/5 border-2 bauhaus-border" alt="Preview" />
         </div>
         <button type="submit" class="bauhaus-btn px-5 py-2.5 text-xs">Prediksi Gambar</button>
       </form>
@@ -57,7 +57,7 @@
   <div id="image-desc" class="subtab-panel {{ 'is-active' if active_tab == 'desc' else '' }}">
     <div class="bauhaus-card p-6 space-y-4">
       <h3 class="text-xl font-bold uppercase border-b-2 bauhaus-border pb-3">Arsitektur ResNet101 Transfer Learning</h3>
-      <p class="text-sm leading-relaxed">Backbone <strong>ResNet101</strong> pre-trained ImageNet (<code>include_top=False</code>) dengan augmentasi internal (<em>RandomFlip</em>, <em>RandomRotation 0.08</em>, <em>RandomZoom 0.2</em>) dan <code>resnet.preprocess_input</code>. Head: <em>GlobalAveragePooling2D → Dense(128, ReLU) → Dropout(0.3) → Dense(1, Sigmoid)</em>. Dilatih 15 epoch base + 5 epoch fine-tuning 30 layer terakhir (<code>lr=1e-5</code>).</p>
+      <p class="text-sm leading-relaxed">Model ini dibangun menggunakan model pretrained ResNet101 dengan arsitektur transfer learning. Model ini dilatih untuk mengklasifikasikan gambar kuda dan rusa. Pelatihan dilakukan menggunakan total 2000 gambar kuda dan rusa.</p>
     </div>
   </div>
 

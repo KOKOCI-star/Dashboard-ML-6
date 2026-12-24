@@ -1,4 +1,5 @@
 import os
+import pickle
 
 os.environ["TF_USE_LEGACY_KERAS"] = "1"
 
@@ -31,10 +32,14 @@ class ModelRegistry:
         self.bert_tokenizer = None
         self.text_config = {}
 
+        self.extra_model = None
+        self.extra_metadata = {}
+
     def load_all(self):
         self._load_image()
         self._load_tabular()
         self._load_text()
+        self._load_extra()
         return self
 
     def _load_image(self):
@@ -69,5 +74,29 @@ class ModelRegistry:
             self.bert_model = TFAutoModelForSequenceClassification.from_pretrained(str(bert_dir))
             self.text_config = json.loads((txt_dir / "text_config.json").read_text(encoding="utf-8"))
 
+    def _load_extra(self):
+        bundle = load_extra_model()
+        if bundle is not None:
+            self.extra_model = bundle["model"]
+            self.extra_metadata = bundle["meta"]
+
 
 registry = ModelRegistry()
+
+def load_extra_model():
+    extra_dir = MODELS_DIR / "extra"
+    model_path = extra_dir / "rf_breast_cancer.pkl"
+    metrics_path = extra_dir / "extra_metrics.json"
+
+    if not model_path.exists() or not metrics_path.exists():
+        print("[WARN] Extra model belum ditemukan. Jalankan train_extra.py terlebih dahulu.")
+        return None
+
+    with open(model_path, "rb") as f:
+        model = pickle.load(f)
+
+    with open(metrics_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+
+    print("[OK] Extra Model (Random Forest - Breast Cancer) berhasil dimuat.")
+    return {"model": model, "meta": meta}

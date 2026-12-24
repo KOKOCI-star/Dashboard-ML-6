@@ -3,7 +3,7 @@
 <div class="space-y-6">
   <div>
     <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#1B499B] font-bold mb-1">02 // TABULAR CLASSIFICATION</p>
-    <h2 data-split-words="hero" class="text-3xl md:text-5xl font-bold uppercase tracking-tight">TabNet Transfer Learning</h2>
+    <h2 data-split-words="hero" class="text-3xl md:text-5xl font-bold uppercase tracking-tight">Klasifikasi Spesies Iris</h2>
   </div>
 
 <div class="subtab-bar" data-tab-group="tabular">
@@ -58,7 +58,7 @@
   <div id="tabular-desc" class="subtab-panel {{ 'is-active' if active_tab == 'desc' else '' }}">
     <div class="bauhaus-card p-6 space-y-4">
       <h3 class="text-xl font-bold uppercase border-b-2 bauhaus-border pb-3">Arsitektur TabNet Transfer Learning</h3>
-      <p class="text-sm leading-relaxed">Model <code>clf_tl</code> memakai <code>pytorch-tabnet</code> (<code>n_d=16, n_a=16, n_steps=5, mask_type="entmax"</code>). Diawali <em>unsupervised pre-training</em> pada 36 data unlabeled (<code>pretraining_ratio=0.5</code>), lalu <em>supervised fine-tuning</em> dengan <code>StandardScaler</code> dan <code>LabelEncoder</code>.</p>
+      <p class="text-sm leading-relaxed">Model ini menggunakan model pretrained TabNet dengan arsitektur transfer learning. Model ini dilatih untuk mengklasifikasikan spesies bunga iris. Pelatihan dilakukan menggunakan total 150 data spesies iris. terdapat 3 kelas atau spesies yang akan diklasifikasi, Iris-Sentosa, Iris-Versicolor, dan Iris-Virginica.</p>
     </div>
   </div>
 

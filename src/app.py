@@ -2,7 +2,7 @@ import base64
 from io import BytesIO
 from flask import Flask, render_template, request
 from utils.loader import registry
-from utils.predictor import predict_image, predict_tabular, predict_text
+from utils.predictor import predict_extra, predict_image, predict_tabular, predict_text
 
 app = Flask(__name__)
 
@@ -79,10 +79,34 @@ def text_page():
     )
 
 
-@app.route("/extra")
+@app.route("/extra", methods=["GET", "POST"])
 def extra_page():
-    return render_template("extra.html", active_page="extra")
+    bundle = (
+        {"model": registry.extra_model, "meta": registry.extra_metadata}
+        if registry.extra_model is not None
+        else None
+    )
+    meta = bundle["meta"] if bundle else None
+    result = None
+    error = None
+    form_values = {}
+
+    if request.method == "POST":
+        form_values = request.form.to_dict()
+        try:
+            result = predict_extra(bundle, form_values)
+        except Exception as exc:
+            error = str(exc)
+
+    return render_template(
+        "extra.html",
+        active_page="extra",
+        meta=meta,
+        result=result,
+        error=error,
+        form_values=form_values,
+    )
 
 
 if __name__ == "__main__":
-    app.run(debug=True, use_reloader=False, port=5000)
+    app.run(debug=True)

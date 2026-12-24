@@ -6,10 +6,10 @@
       <span>INFORMATICS LAB UMM</span><span>//</span><span>WEB MODEL DEPLOYMENT</span>
     </div>
     <h1 data-split-words="hero" class="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.03] tracking-tight uppercase">
-      Form Follows Intelligence In Every Model.
+      Dashboard Pembelajaran Mesin LAB Informatika UMM
     </h1>
     <p class="mt-6 text-base md:text-lg max-w-xl leading-relaxed bauhaus-muted">
-      Dashboard Flask dengan 4 tab terpisah di setiap model: Uji Coba, Deskripsi Model, Performa & Hasil Latih, serta Dataset & Atribut.
+      Dashboard Machine Learning dengan 3 Model Klasifikasi: Klasifikasi Gambar (ResNet101), Klasifikasi Tabel (TabNet TL), dan Klasifikasi Teks (BERT).
     </p>
     <div class="mt-8 flex flex-wrap gap-4">
       <a href="#models-section" class="bauhaus-btn px-6 py-3 text-xs md:text-sm inline-block">Explore Model</a>
@@ -27,8 +27,8 @@
 </section>
 
 <section id="models-section" class="py-20">
-  <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#D9381E] font-bold mb-3">01 // ARSITEKTUR TERDEPLOY</p>
-  <h2 data-split-words="scroll" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight mb-12">Tiga Model Utama Siap Digunakan</h2>
+  <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#D9381E] font-bold mb-3">01 // MODEL</p>
+  <h2 data-split-words="scroll" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight mb-12">Tiga Model Utama</h2>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <a href="/image" data-interactive class="bauhaus-card p-6 block">
@@ -40,7 +40,7 @@
       </div>
       <h3 class="text-2xl font-bold uppercase">01. Image</h3>
       <p class="font-mono-bauhaus text-xs bauhaus-muted mt-1">ResNet101 · Keras</p>
-      <p class="text-sm mt-3">Kelas: {{ status.image_classes | join(', ') }}</p>
+      <p class="text-sm mt-3">Mengklasifikasikan gambar kuda dan rusa</p>
     </a>
 
     <a href="/tabular" data-interactive class="bauhaus-card p-6 block">
@@ -52,7 +52,7 @@
       </div>
       <h3 class="text-2xl font-bold uppercase">02. Tabular</h3>
       <p class="font-mono-bauhaus text-xs bauhaus-muted mt-1">TabNet TL · PyTorch</p>
-      <p class="text-sm mt-3">{{ status.tabular_features_count }} fitur · {{ status.tabular_classes | length }} kelas</p>
+      <p class="text-sm mt-3">Mengklasifikasikan spesies bunga Iris</p>
     </a>
 
     <a href="/text" data-interactive class="bauhaus-card p-6 block">
@@ -64,14 +64,14 @@
       </div>
       <h3 class="text-2xl font-bold uppercase">03. Text</h3>
       <p class="font-mono-bauhaus text-xs bauhaus-muted mt-1">BERT · Transformers</p>
-      <p class="text-sm mt-3">Label: {{ status.text_labels | join(', ') }}</p>
+      <p class="text-sm mt-3">Mengklasifikasikan sentimen teks</p>
     </a>
   </div>
 </section>
 
 <section class="py-16 border-t-[3px] bauhaus-border">
-  <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#1B499B] font-bold mb-3">02 // INVENTARIS DATASET & ATRIBUT</p>
-  <h2 data-split-words="scroll" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight mb-10">Ringkasan Dataset Dan Atribut Modul 5</h2>
+  <p class="font-mono-bauhaus text-xs uppercase tracking-[0.2em] text-[#1B499B] font-bold mb-3">02 // DATASET & ATRIBUT</p>
+  <h2 data-split-words="scroll" class="text-3xl sm:text-5xl font-bold uppercase tracking-tight mb-10">Ringkasan Dataset Dan Atribut</h2>
 
   <div class="bauhaus-card p-5 overflow-x-auto">
     <table class="bauhaus-table">
